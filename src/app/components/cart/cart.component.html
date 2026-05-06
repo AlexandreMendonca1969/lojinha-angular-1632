@@ -1,0 +1,50 @@
+<div class="container" [class.active]="cartService.mostrarCart$ | async">
+  <div class="card-body">
+    <div class="d-flex justify-content-around title">
+      <h3>Meu Carrinho:</h3>
+      <button class="btn btn-sm" (click)="cartService.alterarMostrarCard()">
+        <i
+          class="bi bi-x-lg text-danger fs-4"
+          style="-webkit-text-stroke: 1px"
+        ></i>
+      </button>
+    </div>
+    <div class="lista-itens overflow-y-auto">
+      @for (item of carrinho$ | async; track item.id) {
+        <div class="item-carrinho">
+          <div class="d-flex align-items-center gap-2">
+            <img [src]="item.image" [alt]="item.description" />
+            <p class="m-0" [title]="item.title">
+              {{ item.title | truncate: 20 }}
+            </p>
+          </div>
+          <div class="d-flex align-items-center justify-content-end gap-2">
+            <button class="btn btn-sm" (click)="reduzItem(item)">
+              <i class="bi bi-dash"></i>
+            </button>
+            <p class="m-0">{{ item.qtd }}</p>
+            <button class="btn btn-sm" (click)="incrementaItemCart(item)">
+              <i class="bi bi-plus"></i>
+            </button>
+            <button class="btn btn-sm text-danger" (click)="excluirItem(item)">
+              <i class="bi bi-trash"></i>
+            </button>
+            <p class="m-0 fw-bold">
+              {{ item.price * item.qtd | currency: "BRL" }}
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="footer">
+      <h5>Valor total: {{ valorTotal$ | async | currency: "BRL" }}</h5>
+      <button
+        class="btn btn-primary w-100"
+        [disabled]="!(carrinho$ | async)?.length"
+        (click)="cartService.continuarParaCheckout()"
+      >
+        Continuar
+      </button>
+    </div>
+  </div>
+</div>

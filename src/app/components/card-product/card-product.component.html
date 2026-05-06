@@ -1,0 +1,30 @@
+<div class="card h-100">
+  <a [routerLink]="['/produto', produtoRecebido.id]" style="cursor: pointer">
+    <img
+      [src]="produtoRecebido.image"
+      [alt]="produtoRecebido.title"
+      class="card-img-top"
+    />
+  </a>
+  <div class="card-body">
+    <h5
+      class="card-title"
+      [title]="produtoRecebido.title"
+      [routerLink]="['/produto', produtoRecebido.id]"
+    >
+      {{ produtoRecebido.title | uppercase | truncate: 15 }}
+    </h5>
+    @if (produtoRecebido.price > 100) {
+          <p class="fs-6">
+            De <span class="text-decoration-line-through">{{ produtoRecebido.price | currency:'BRL' }}</span> por:
+            <strong class="text-success fs-5">{{ produtoRecebido.price | discount:15 | currency:'BRL' }}</strong>
+          </p>
+        } @else {
+          <p class="fs-5 fw-bold">{{ produtoRecebido.price | currency:'BRL' }}</p>
+        }
+  </div>
+  <button (click)="clicouComprar()" class="btn btn-primary w-100">
+     🛒 Adicionar ao carrinho
+  </button>
+  <a [routerLink]="['/produto', produtoRecebido.id]" class="btn btn-outline-secondary w-100 mt-2">Ir para detalhe do produto</a>
+</div>

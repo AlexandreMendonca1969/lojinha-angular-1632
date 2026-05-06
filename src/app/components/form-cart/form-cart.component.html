@@ -1,0 +1,127 @@
+<form class="g-3 " (ngSubmit)="finalizarCompra()" [formGroup]="cartForm">
+  <div class="container" [class.active]="cartService.continuar$ | async">
+    <h3>Dados Pessoais:</h3>
+    <div class="w-100">
+      <label for="nome" class="form-label">Nome</label>
+      <input type="text" formControlName="nome" class="form-control" id="nome" required />
+      @if (
+      cartForm.get("nome")?.errors?.["required"] &&
+      cartForm.get("nome")?.touched
+      ) {
+      <small class="text-danger">Nome é obrigatório.</small>
+      } @else if (cartForm.get("nome")?.errors?.["pattern"]) {
+      <small class="text-danger">Precisa ter 2 nomes ou mais.</small>
+      }
+    </div>
+
+    <div class="w-100">
+      <label for="email" class="form-label">Email</label>
+      <div class="input-group has-validation">
+        <span class="input-group-text" id="email">&#64;</span>
+        <input type="text" formControlName="email" class="form-control" id="email" required />
+      </div>
+      @if (
+      cartForm.get("email")?.errors?.["required"] &&
+      cartForm.get("email")?.touched
+      ) {
+      <small class="text-danger">Email é obrigatório.</small>
+      } @else if (cartForm.get("email")?.errors?.["email"]) {
+      <small class="text-danger">Precisa ter um email válido.</small>
+      }
+    </div>
+    <h3>Endereço:</h3>
+    <div class="w-100">
+      <label for="cep" class="form-label">CEP</label>
+      <input type="text" formControlName="cep" class="form-control" id="cep" mask="00000-000" placeholder="00000-000"
+        (blur)="consultarCep()" required />
+      @if (
+      cartForm.get("cep")?.errors?.["required"] &&
+      cartForm.get("cep")?.touched
+      ) {
+      <small class="text-danger">CEP é obrigatório.</small>
+      } @else if (cartForm.get("cep")?.errors?.["minlength"]) {
+      <small class="text-danger"> CEP deve ter 8 caracteres.</small>
+      }
+    </div>
+    <div class="w-100">
+      <label for="rua" class="form-label">Rua</label>
+      <input type="text" formControlName="rua" class="form-control" id="rua" required />
+    </div>
+    <div class="w-100">
+      <label for="numero" class="form-label">Nº</label>
+      <input type="text" formControlName="numero" class="form-control" id="numero" mask="99999" required />
+    </div>
+     @if (
+    cartForm.get("numero")?.errors?.["required"] &&
+    cartForm.get("numero")?.touched
+    ) {
+    <small class="text-danger">Nº do imóvel é obrigatório.</small>
+    } 
+    <div class="w-100">
+      <label for="compl" class="form-label">Complemento</label>
+      <input type="text" formControlName="compl" class="form-control" id="compl"/>
+    </div>
+
+    <div class="w-100">
+      <label for="bairro" class="form-label">Bairro</label>
+      <input type="text" formControlName="bairro" class="form-control" id="bairro" required />
+    </div>
+
+    <div class="w-100">
+      <label for="cidade" class="form-label">Cidade</label>
+      <input type="text" formControlName="cidade" class="form-control" id="cidade" required />
+    </div>
+    <div class="w-100">
+      <label for="uf" class="form-label">UF:</label>
+      <input type="text" formControlName="uf" class="form-control" id="uf" required />
+    </div>
+    <h3>Dados de pagamento:</h3>
+    <div class="w-100">
+      <label for="cartao" class="form-label">Nº do cartão:</label>
+      <input type="text" formControlName="cartao" class="form-control" id="cartao" mask="0000.0000.0000.0000"
+        placeholder="0000.0000.0000.0000" required />
+    </div>
+    @if (
+    cartForm.get("cartao")?.errors?.["required"] &&
+    cartForm.get("cartao")?.touched
+    ) {
+    <small class="text-danger">Nº do cartão é obrigatório.</small>
+    } @else if (cartForm.get("cartao")?.errors?.["minlength"]) {
+    <small class="text-danger"> Nº do cartão deve ter 16 caracteres.</small>
+    }
+    <div class="w-100">
+      <label for="cvv" class="form-label">CVV:</label>
+      <input type="text" formControlName="cvv" class="form-control" id="cvv" mask="000" placeholder="CVV" required />
+    </div>
+    @if (
+    cartForm.get("cvv")?.errors?.["required"] &&
+    cartForm.get("cvv")?.touched
+    ) {
+    <small class="text-danger">CEP é obrigatório.</small>
+    } @else if (cartForm.get("cvv")?.errors?.["minlength"]) {
+    <small class="text-danger"> CVV deve ter 3 caracteres.</small>
+    }
+    <div class="w-100">
+      <label for="validade" class="form-label">Validade:</label>
+      <input type="text" formControlName="validade" class="form-control" id="validade" mask="00/00" placeholder="MM/AA"
+        required />
+      @if (
+      cartForm.get("validade")?.errors?.["required"] &&
+      cartForm.get("validade")?.touched
+      ) {
+      <small class="text-danger">Validade é obrigatório.</small>
+      } @else if (cartForm.get("validade")?.errors?.["minlength"]) {
+      <small class="text-danger"> Validade deve ter mês 2 dígitos e ano 2 dígitos.</small>
+      }
+    </div>
+
+    <div class="footer">
+      <button class="btn btn-primary w-100"  type="submit" [disabled]="cartForm.invalid">
+        Finalizar compra
+      </button>
+      <a (click)="voltarParaVitrine()" class="btn btn-outline-secondary w-100 mt-2" style="cursor: pointer;">
+        ← Voltar para a Vitrine
+      </a>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a [routerLink]="['/']" class="navbar-brand">Lojinha Angular</a>
+
+    <div class="d-flex align-items-center">
+      <button class="btn btn-sm" (click)="cartService.alterarMostrarCard()">
+        <span
+          [class]="
+            (totalItens$ | async) === 0
+              ? 'badge fs-6 bg-danger'
+              : 'badge fs-6 bg-success'
+          "
+        >
+          <i class="bi bi-cart me-2"></i>
+          Carrinho: {{ totalItens$ | async }}
+        </span>
+      </button>
+      @if ((totalItens$ | async) ?? 0 > 0) {
+        <button class="btn btn-sm btn-danger ms-2" (click)="esvaziarCarrinho()">
+          Esvaziar
+        </button>
+      }
+    </div>
+  </div>
+</nav>

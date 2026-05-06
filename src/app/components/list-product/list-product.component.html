@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="m-O">Produtos:</h2>
+    <div class="input-group" style="max-width: 300px">
+      <input
+        type="search"
+        class="form-control"
+        placeholder="Buscar"
+        [formControl]="buscando"
+      />
+      <button type="button" class="btn btn-primary">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </div>
+  @if (carregando) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2">Buscando...</p>
+    </div>
+  } @else {
+    <div class="row g-4">
+      @for (produto of produtosFiltrados; track produto.id) {
+        <div class="col-12 col-md-6 col-lg-3">
+          <app-card-product [produtoRecebido]="produto"></app-card-product>
+        </div>
+      }
+    </div>
+  }
+</div>
